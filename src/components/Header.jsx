@@ -1,5 +1,5 @@
 import React from "react";
-import { Type } from "lucide-react";
+import { Type, Volume2, VolumeX } from "lucide-react";
 import { difficulties } from "../data/words";
 
 export function Header({
@@ -8,6 +8,8 @@ export function Header({
     difficulty,
     setDifficulty,
     engineState,
+    soundEnabled,
+    setSoundEnabled
 }) {
     return (
         <header className="w-full flex justify-between items-center py-6 mb-8 border-b border-white/10 dark:border-white/5 transition-colors duration-300">
@@ -23,7 +25,14 @@ export function Header({
             <div className="flex items-center gap-6">
                 {/* Only show options if race is not in progress */}
                 {engineState !== "run" && (
-                    <div className="flex gap-4">
+                    <div className="flex items-center gap-4">
+                        <button
+                            onClick={() => setSoundEnabled(!soundEnabled)}
+                            className="p-2 rounded-full bg-white/5 border border-white/10 text-gray-400 hover:text-foreground hover:bg-white/10 transition-all duration-300 hover:scale-105"
+                            title={soundEnabled ? "Mute Sounds" : "Enable Sounds"}
+                        >
+                            {soundEnabled ? <Volume2 size={20} /> : <VolumeX size={20} />}
+                        </button>
                         {/* Timer Options */}
                         <div className="flex items-center bg-white/5 backdrop-blur-md rounded-full p-1 border border-white/10 shadow-inner">
                             {[30, 60, 120].map((time) => (
@@ -31,8 +40,8 @@ export function Header({
                                     key={time}
                                     onClick={() => setSelectedTime(time)}
                                     className={`px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-300 ${selectedTime === time
-                                            ? "bg-primary text-white shadow-md shadow-primary/20 scale-105"
-                                            : "text-gray-400 hover:text-foreground hover:bg-white/10"
+                                        ? "bg-primary text-white shadow-md shadow-primary/20 scale-105"
+                                        : "text-gray-400 hover:text-foreground hover:bg-white/10"
                                         }`}
                                 >
                                     {time}s
@@ -45,8 +54,8 @@ export function Header({
                             <button
                                 onClick={() => setDifficulty(difficulties.EASY)}
                                 className={`px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-300 ${difficulty === difficulties.EASY
-                                        ? "bg-primary text-white shadow-md shadow-primary/20 scale-105"
-                                        : "text-gray-400 hover:text-foreground hover:bg-white/10"
+                                    ? "bg-primary text-white shadow-md shadow-primary/20 scale-105"
+                                    : "text-gray-400 hover:text-foreground hover:bg-white/10"
                                     }`}
                             >
                                 Easy
@@ -54,8 +63,8 @@ export function Header({
                             <button
                                 onClick={() => setDifficulty(difficulties.MEDIUM)}
                                 className={`px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-300 ${difficulty === difficulties.MEDIUM
-                                        ? "bg-primary text-white shadow-md shadow-primary/20 scale-105"
-                                        : "text-gray-400 hover:text-foreground hover:bg-white/10"
+                                    ? "bg-primary text-white shadow-md shadow-primary/20 scale-105"
+                                    : "text-gray-400 hover:text-foreground hover:bg-white/10"
                                     }`}
                             >
                                 Medium
@@ -63,8 +72,8 @@ export function Header({
                             <button
                                 onClick={() => setDifficulty(difficulties.HARD)}
                                 className={`px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-300 ${difficulty === difficulties.HARD
-                                        ? "bg-primary text-white shadow-md shadow-primary/20 scale-105"
-                                        : "text-gray-400 hover:text-foreground hover:bg-white/10"
+                                    ? "bg-primary text-white shadow-md shadow-primary/20 scale-105"
+                                    : "text-gray-400 hover:text-foreground hover:bg-white/10"
                                     }`}
                             >
                                 Hard

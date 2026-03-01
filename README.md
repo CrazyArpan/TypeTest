@@ -13,6 +13,9 @@ Unlike traditional typing tests that throw random disconnected words at you, Typ
 - **📊 Real-Time Analytics:** Instantly track your Words Per Minute (WPM), Characters Per Minute (CPM), and Accuracy as you type.
 - **📝 Meaningful Paragraphs:** Type coherent, thoughtfully written paragraphs with proper punctuation based on your chosen difficulty level (Easy, Medium, Hard). No more word soup!
 - **🌓 Dynamic Theming:** Beautiful Light and Dark modes with animated mesh-gradient backgrounds that pulse as you type.
+- **🎧 Typing SFX:** Enjoy satisfying mechanical keyboard sounds on every keystroke and clear audio cues for errors. (Toggleable!)
+- **🔥 Combo Streaks:** Hit perfect keystrokes to build your streak. Reach high streaks for fiery visual rewards!
+- **🧘 Zen Mode:** The UI seamlessly fades away as soon as you start typing, allowing you to focus entirely on the text.
 - **⏱️ Flexible Time Limits:** Choose between different test durations to challenge yourself.
 - **📈 Performance Tracking:** A stunning, detailed performance graph and result modal awaits you at the end of every run.
 - **⌨️ Keyboard Shortcuts:** Quick-restart your test instantly by simply pressing `Tab` at any time.

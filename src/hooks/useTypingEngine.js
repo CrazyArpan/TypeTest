@@ -1,19 +1,21 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { generateWords } from "../data/words";
 import { calculateWPM, calculateCPM, calculateAccuracy } from "../utils/helpers";
+import { initAudio, playKeystrokeSound, playErrorSound } from "../utils/audio";
 
 /**
  * State machine for the typing test
  */
 export const STARTING_TIME = 30;
 
-export function useTypingEngine(difficulty) {
+export function useTypingEngine(difficulty, soundEnabled = true) {
     const [state, setState] = useState("start"); // 'start' | 'run' | 'finish'
     const [words, setWords] = useState("");
     const [timeLeft, setTimeLeft] = useState(STARTING_TIME);
     const [selectedTime, setSelectedTime] = useState(STARTING_TIME);
     const [typed, setTyped] = useState("");
     const [errors, setErrors] = useState(0);
+    const [streak, setStreak] = useState(0);
 
     // Real-time statistics
     const [wpm, setWpm] = useState(0);
@@ -43,6 +45,7 @@ export function useTypingEngine(difficulty) {
         setCpm(0);
         setAccuracy(100);
         setHistory([]);
+        setStreak(0);
     }, [difficulty, selectedTime]);
 
     // Initial load
@@ -76,16 +79,24 @@ export function useTypingEngine(difficulty) {
 
             // Handle generic valid characters
             if (key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-                if (state === "start") startTimer();
+                if (state === "start") {
+                    startTimer();
+                    initAudio(); // Initialize audio context on first user interaction
+                }
 
                 // Prevent typing beyond the generated words
                 if (typedRef.current.length >= words.length) return;
 
                 setTyped((prev) => {
                     const newTyped = prev + key;
-                    // Check if error immediately so we can track totals for accuracy
+                    // Check if error
                     if (words[prev.length] !== key) {
                         setErrors((errs) => errs + 1);
+                        setStreak(0); // break streak
+                        if (soundEnabled) playErrorSound();
+                    } else {
+                        setStreak((s) => s + 1); // increment streak
+                        if (soundEnabled) playKeystrokeSound();
                     }
                     return newTyped;
                 });
@@ -93,10 +104,11 @@ export function useTypingEngine(difficulty) {
 
             // Handle backspace
             if (key === "Backspace") {
+                setStreak(0); // break streak on backspace
                 setTyped((prev) => prev.slice(0, -1));
             }
         },
-        [state, words, startTimer]
+        [state, words, startTimer, soundEnabled]
     );
 
     // Calculate stats per tick / typed updates
@@ -138,6 +150,7 @@ export function useTypingEngine(difficulty) {
         cpm,
         accuracy,
         history,
+        streak,
         resetTest,
         handleKeyDown,
     };
